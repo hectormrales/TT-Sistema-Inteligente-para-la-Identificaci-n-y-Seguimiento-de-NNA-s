@@ -7,112 +7,154 @@
     <title>Iniciar Sesión — Futuro Con Derechos | Plataforma NNA</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="shortcut icon" href="{{ url_for('static', filename='img/logo_sistema.png') }}" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="{{ url_for('static', filename='img/favicon.png') }}" type="image/png">
     <style>
+        :root {
+            --brand-navy: #1E1851;
+            --brand-purple: #352C83;
+            --brand-cream: #FFF9EA;
+            --brand-yellow: #FFDC1B;
+            --brand-teal: #217D80;
+            --brand-slate: #474368;
+            --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
+            --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
         body {
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
-            background: radial-gradient(circle at top left, #31207a 0%, #170f3c 65%, #0f0a28 100%);
+            font-family: 'Lato', system-ui, -apple-system, sans-serif;
+            background: radial-gradient(circle at top left, #352C83 0%, #1E1851 62%, #120E36 100%);
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
             padding: 20px;
+            color: var(--brand-navy);
+        }
+
+        @keyframes cardEnter {
+            from {
+                opacity: 0;
+                transform: translateY(14px) scale(0.97);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
         }
 
         .login-card {
-            background: #ffffff;
-            border-radius: 20px;
-            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(20px) saturate(160%);
+            border-radius: 22px;
+            box-shadow: 0 22px 60px rgba(30, 24, 81, 0.12), 0 4px 14px rgba(30, 24, 81, 0.05);
             overflow: hidden;
-            max-width: 430px;
+            max-width: 440px;
             width: 100%;
-            border: 1px solid rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(30, 24, 81, 0.09);
+            animation: cardEnter 360ms var(--ease-spring) both;
         }
 
         .login-header {
-            background: linear-gradient(135deg, #170f3c 0%, #261863 60%, #3b288f 100%);
-            color: white;
-            padding: 32px 28px 26px;
+            background: linear-gradient(180deg, #FFFFFF 0%, var(--brand-cream) 100%);
+            color: var(--brand-navy);
+            padding: 30px 28px 22px;
             text-align: center;
-            border-bottom: 3px solid #949157;
+            border-bottom: 3px solid var(--brand-yellow);
         }
 
         .login-header .logo-wrapper {
-            width: 96px;
-            height: 96px;
-            margin: 0 auto 14px;
-            background: #ffffff;
-            border-radius: 50%;
-            border: 3px solid #949157;
-            display: flex;
+            margin: 0 auto 12px;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
-            padding: 4px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+            transition: transform 220ms var(--ease-out);
+        }
+
+        .login-header .logo-wrapper:hover {
+            transform: scale(1.03);
         }
 
         .login-header .logo-wrapper img {
-            width: 100%;
-            height: 100%;
+            max-width: 195px;
+            max-height: 92px;
+            width: auto;
+            height: auto;
             object-fit: contain;
-            border-radius: 50%;
         }
 
         .login-header h4 {
+            font-family: 'Montserrat', system-ui, sans-serif;
             font-weight: 800;
-            font-size: 18px;
-            letter-spacing: 0.03em;
+            font-size: 16.5px;
+            letter-spacing: -0.015em;
+            color: var(--brand-navy);
             margin-bottom: 4px;
         }
 
         .login-header p {
             font-size: 12.5px;
-            color: rgba(255, 255, 255, 0.78);
+            color: var(--brand-slate);
             margin-bottom: 0;
+            font-weight: 500;
         }
 
         .login-body {
-            padding: 30px;
+            padding: 28px 30px 26px;
         }
 
         .form-control {
             border-radius: 10px;
-            padding: 12px 15px;
-            border: 1.5px solid #cbd5e1;
+            padding: 11px 14px;
+            border: 1.5px solid #E6DEC8;
+            background: #FFFDF8;
             font-size: 14px;
-            transition: all 0.2s;
+            color: var(--brand-navy);
+            transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
         }
 
         .form-control:focus {
-            border-color: #3f2b96;
-            box-shadow: 0 0 0 3px rgba(63, 43, 150, 0.15);
+            background: #FFFFFF;
+            border-color: var(--brand-purple);
+            box-shadow: 0 0 0 3.5px rgba(53, 44, 131, 0.14);
         }
 
         .btn-login {
-            background: linear-gradient(135deg, #261863 0%, #3f2b96 100%);
+            background: linear-gradient(135deg, var(--brand-navy) 0%, var(--brand-purple) 100%);
             border: none;
-            border-radius: 10px;
-            padding: 12px;
+            border-radius: 11px;
+            padding: 12.5px;
+            font-family: 'Montserrat', system-ui, sans-serif;
             font-weight: 700;
             font-size: 14px;
-            letter-spacing: 0.02em;
+            letter-spacing: 0.01em;
             width: 100%;
             color: white;
-            transition: all 0.2s;
+            box-shadow: 0 6px 18px rgba(30, 24, 81, 0.22);
+            transition: transform 160ms var(--ease-out), box-shadow 180ms ease, filter 180ms ease;
         }
 
-        .btn-login:hover {
-            filter: brightness(1.1);
-            transform: translateY(-1px);
+        @media (hover: hover) and (pointer: fine) {
+            .btn-login:hover {
+                filter: brightness(1.08);
+                transform: translateY(-2px);
+                box-shadow: 0 10px 24px rgba(30, 24, 81, 0.28);
+                color: white;
+            }
+        }
+
+        .btn-login:active {
+            transform: scale(0.97);
+            transition-duration: 90ms;
             color: white;
         }
 
         .input-group-text {
-            background: #f8fafc;
+            background: var(--brand-cream);
             border-radius: 10px 0 0 10px;
-            border: 1.5px solid #cbd5e1;
+            border: 1.5px solid #E6DEC8;
             border-right: none;
+            color: var(--brand-purple);
         }
 
         .input-group .form-control {
@@ -124,6 +166,11 @@
             border-radius: 10px;
             font-size: 13px;
         }
+
+        @media (prefers-reduced-motion: reduce) {
+            .login-card { animation: none; }
+            .btn-login, .login-header .logo-wrapper { transition: opacity 150ms ease; transform: none !important; }
+        }
     </style>
 </head>
 
@@ -131,7 +178,7 @@
     <div class="login-card">
         <div class="login-header">
             <div class="logo-wrapper">
-                <img src="{{ url_for('static', filename='img/logo_sistema.png') }}" alt="Futuro Con Derechos">
+                <img src="{{ url_for('static', filename='img/logo_futuro_con_derechos.png') }}" alt="Futuro Con Derechos">
             </div>
             <h4>FUTURO CON DERECHOS</h4>
             <p>Sistema Inteligente de Identificación y Seguimiento de NNA</p>
@@ -190,6 +237,14 @@
                     <i class="fas fa-sign-in-alt me-2"></i> Acceder a la Plataforma
                 </button>
             </form>
+            <div class="text-center mt-4 pt-3" style="border-top: 1px dashed #e2e8f0;">
+                <img src="{{ url_for('static', filename='img/personajes_grupo.png') }}"
+                     alt="Personajes Futuro Con Derechos"
+                     style="height: 56px; width: auto; object-fit: contain; margin-bottom: 6px;">
+                <div style="font-size: 11.5px; color: #64748b; font-weight: 500;">
+                    Protección y acompañamiento integral a la niñez · Futuro Con Derechos A.C.
+                </div>
+            </div>
         </div>
     </div>
 

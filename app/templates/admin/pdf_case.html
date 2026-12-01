@@ -5,20 +5,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Expediente Oficial de Caso #{{ expediente.id if expediente else noticia.id }} | Futuro Con Derechos</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="shortcut icon" href="{{ url_for('static', filename='img/logo_sistema.png') }}" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="{{ url_for('static', filename='img/favicon.png') }}" type="image/png">
     <style>
         :root {
-            --brand-indigo: #261863;
-            --brand-indigo-lt: #3b288f;
-            --brand-olive: #7a7846;
-            --brand-olive-bg: #f6f5ec;
-            --crimson: #b02a37;
-            --teal: #0f766e;
-            --gray-bg: #f8fafc;
-            --text-main: #1e293b;
-            --text-muted: #64748b;
-            --border: #e2e8f0;
+            --brand-indigo: #1E1851;
+            --brand-indigo-lt: #352C83;
+            --brand-olive: #217D80;
+            --brand-olive-bg: #FFF9EA;
+            --crimson: #E1523D;
+            --teal: #217D80;
+            --gray-bg: #FFF9EA;
+            --text-main: #1E1851;
+            --text-muted: #474368;
+            --border: #E8DFC8;
         }
 
         * {
@@ -26,11 +26,11 @@
         }
 
         body {
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            font-family: 'Lato', system-ui, -apple-system, sans-serif;
             color: var(--text-main);
             margin: 0;
             padding: 0;
-            background: #f1f5f9;
+            background: var(--gray-bg);
         }
 
         .page-sheet {
@@ -39,7 +39,8 @@
             padding: 44px 48px;
             background: #ffffff;
             border-radius: 14px;
-            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+            border: 1px solid var(--border);
+            box-shadow: 0 10px 30px rgba(30, 24, 81, 0.08);
         }
 
         .header {
@@ -59,12 +60,13 @@
         }
 
         .logo-box img {
-            width: 64px;
-            height: 64px;
-            border-radius: 50%;
+            height: 62px;
+            width: auto;
+            max-width: 155px;
             object-fit: contain;
-            border: 2px solid var(--brand-olive);
-            background: #fff;
+            background: transparent;
+            border: none;
+            padding: 0;
         }
 
         .logo-text h1 {
@@ -323,7 +325,7 @@
     <div class="page-sheet">
         <div class="header">
             <div class="logo-box">
-                <img src="{{ url_for('static', filename='img/logo_sistema.png') }}" alt="Futuro Con Derechos">
+                <img src="{{ url_for('static', filename='img/logo_futuro_con_derechos.png') }}" alt="Futuro Con Derechos">
                 <div class="logo-text">
                     <h1>Futuro Con Derechos</h1>
                     <div class="org-sub">Observatorio y Acompañamiento de NNA en Orfandad por Feminicidio</div>
@@ -445,6 +447,10 @@
         {% endif %}
 
         <div class="footer">
+            <div style="display:flex; justify-content:center; align-items:center; gap:14px; margin-bottom:8px;">
+                <img src="{{ url_for('static', filename='img/logo_futuro_con_derechos.png') }}" alt="Futuro Con Derechos" style="height:28px; width:auto; object-fit:contain;">
+                <img src="{{ url_for('static', filename='img/personajes_grupo.png') }}" alt="Personajes Futuro Con Derechos" style="height:30px; width:auto; object-fit:contain;">
+            </div>
             <strong>Futuro Con Derechos · Sistema Inteligente de Identificación y Seguimiento de NNA</strong><br>
             Documento para gestión jurídica, psicosocial y canalización interinstitucional (DIF / Fiscalías / CEAV).
         </div>

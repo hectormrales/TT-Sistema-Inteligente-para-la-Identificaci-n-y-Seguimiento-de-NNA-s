@@ -8,126 +8,169 @@
     <title>Futuro Con Derechos | Sistema Inteligente de Identificación y Seguimiento de NNA</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="shortcut icon" href="{{ url_for('static', filename='img/logo_sistema.png') }}" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="{{ url_for('static', filename='img/favicon.png') }}" type="image/png">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
     <style>
         :root {
-            /* Paleta Institucional Futuro Con Derechos */
-            --navy-dk: #170f3c;
-            --navy: #261863;
-            --navy-lt: #3f2b96;
-            --olive: #7a7846;
-            --olive-lt: #949157;
-            --olive-bg: #f6f5ec;
-            --crimson: #be123c;
-            --crimson-lt: #e11d48;
-            --teal: #0f766e;
-            --teal-lt: #0d9488;
+            /* Paleta Oficial Futuro Con Derechos (sincronizada con futuroconderechos.org) */
+            --navy-dk: #14103B;
+            --navy: #1E1851;
+            --navy-lt: #352C83;
+            --brand-blue: #3452A3;
+            --olive: #217D80;
+            --olive-lt: #92C83E;
+            --olive-bg: #FFF4CC;
+            --brand-yellow: #FFDC1B;
+            --crimson: #E1523D;
+            --crimson-lt: #E1523D;
+            --teal: #217D80;
+            --teal-lt: #1B686B;
             --amber: #b45309;
             --amber-lt: #d97706;
-            --gray-bg: #f3f5f9;
-            --card-bg: #ffffff;
-            --text-main: #1e293b;
-            --text-muted: #64748b;
-            --border: #e2e8f0;
+            --gray-bg: #FFF9EA;
+            --cream-soft: #FAF2DC;
+            --card-bg: #FFFFFF;
+            --text-main: #1E1851;
+            --text-muted: #474368;
+            --border: #EAE0C8;
+            /* Curvas físicas Apple Design */
+            --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
+            --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         body {
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
-            background-color: var(--gray-bg);
+            font-family: 'Lato', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(160deg, #1E1851 0%, #27206B 52%, #16113D 100%);
+            background-attachment: fixed;
             color: var(--text-main);
             font-size: 14px;
             overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
         }
 
-        /* ── Animaciones suaves ─────────────────────────── */
+        h1, h2, h3, h4, h5, .brand-title, .stat-value, .panel-title, .news-title {
+            font-family: 'Montserrat', system-ui, sans-serif;
+        }
+
+        /* ── Animaciones Apple Design (Compositor-only) ─── */
         @keyframes fadeInUp {
             from {
                 opacity: 0;
-                transform: translateY(10px);
+                transform: translateY(10px) scale(0.99);
             }
             to {
                 opacity: 1;
-                transform: translateY(0);
+                transform: translateY(0) scale(1);
             }
         }
 
-        @keyframes pulse Subtle {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.04); }
+        @keyframes tabSlideRight {
+            from {
+                opacity: 0;
+                transform: translateX(18px) scale(0.992);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+        }
+
+        @keyframes tabSlideLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-18px) scale(0.992);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+        }
+
+        @keyframes panelReveal {
+            from {
+                opacity: 0;
+                transform: translateY(-6px) scale(0.985);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
         }
 
         .animate-card {
-            animation: fadeInUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+            animation: fadeInUp 260ms var(--ease-spring) both;
         }
 
-        /* ── Topbar Institucional ───────────────────────── */
+        /* ── Topbar Translúcida Institucional (sin caja en logo) ── */
         .topbar {
-            background: linear-gradient(90deg, var(--navy-dk) 0%, var(--navy) 60%, #31207a 100%);
-            color: white;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            color: var(--navy);
             padding: 0 1.5rem;
-            height: 68px;
+            height: 70px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            box-shadow: 0 4px 20px rgba(23, 15, 60, 0.28);
+            box-shadow: 0 4px 20px rgba(30, 24, 81, 0.06);
             position: sticky;
             top: 0;
             z-index: 1000;
-            border-bottom: 2px solid rgba(148, 145, 87, 0.45);
+            border-bottom: 1px solid rgba(30, 24, 81, 0.08);
         }
 
         .topbar-brand {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 14px;
             text-decoration: none;
-            color: white;
+            color: var(--navy);
         }
 
         .brand-icon {
-            width: 46px;
-            height: 46px;
-            border-radius: 50%;
-            background: #ffffff;
-            border: 2px solid var(--olive-lt);
+            height: 48px;
+            width: auto;
+            background: transparent;
+            border: none;
             display: flex;
             align-items: center;
             justify-content: center;
-            overflow: hidden;
-            padding: 2px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
-            transition: transform 0.2s ease;
+            padding: 0;
+            box-shadow: none;
+            transition: transform 200ms var(--ease-out);
         }
 
-        .topbar-brand:hover .brand-icon {
-            transform: scale(1.05);
+        @media (hover: hover) and (pointer: fine) {
+            .topbar-brand:hover .brand-icon {
+                transform: scale(1.04);
+            }
         }
 
         .brand-icon img {
-            width: 100%;
             height: 100%;
+            width: auto;
             object-fit: contain;
-            border-radius: 50%;
         }
 
         .brand-divider {
             width: 1px;
-            height: 30px;
-            background: rgba(255, 255, 255, 0.22);
+            height: 32px;
+            background: rgba(30, 24, 81, 0.14);
         }
 
         .brand-text {
             display: flex;
             flex-direction: column;
-            line-height: 1.25;
+            line-height: 1.2;
         }
 
         .brand-title {
             font-weight: 800;
-            font-size: 15px;
-            letter-spacing: 0.02em;
+            font-size: 15.5px;
+            letter-spacing: -0.02em;
+            color: var(--navy);
             display: flex;
             align-items: center;
             gap: 8px;
@@ -135,20 +178,20 @@
 
         .brand-pill {
             font-size: 10px;
-            font-weight: 700;
+            font-weight: 800;
             text-transform: uppercase;
-            padding: 2px 8px;
+            padding: 2px 9px;
             border-radius: 999px;
-            background: rgba(148, 145, 87, 0.3);
-            border: 1px solid rgba(196, 193, 130, 0.5);
-            color: #f4f3d7;
-            letter-spacing: 0.05em;
+            background: var(--gray-bg);
+            border: 1px solid #E6D6A6;
+            color: var(--navy-lt);
+            letter-spacing: 0.04em;
         }
 
         .brand-sub {
             font-size: 11px;
-            color: rgba(255, 255, 255, 0.72);
-            font-weight: 400;
+            color: var(--text-muted);
+            font-weight: 500;
         }
 
         .topbar-nav {
@@ -158,83 +201,98 @@
         }
 
         .btn-nav {
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            color: white;
-            border-radius: 8px;
-            padding: 7px 14px;
+            background: var(--gray-bg);
+            border: 1px solid rgba(30, 24, 81, 0.12);
+            color: var(--navy);
+            border-radius: 10px;
+            padding: 7.5px 14px;
             font-size: 12.5px;
-            font-weight: 600;
+            font-weight: 700;
             text-decoration: none;
-            display: flex;
+            display: inline-flex;
             align-items: center;
             gap: 6px;
-            transition: all 0.18s ease;
+            transition: transform 160ms var(--ease-out), background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, color 180ms ease;
             cursor: pointer;
         }
 
-        .btn-nav:hover {
-            background: rgba(255, 255, 255, 0.22);
-            color: white;
-            transform: translateY(-1px);
+        @media (hover: hover) and (pointer: fine) {
+            .btn-nav:hover {
+                background: #F4EAD0;
+                border-color: rgba(30, 24, 81, 0.24);
+                color: var(--navy);
+                transform: translateY(-1px);
+            }
+        }
+
+        .btn-nav:active {
+            transform: scale(0.965);
+            transition-duration: 80ms;
         }
 
         .btn-nav.btn-run {
-            background: linear-gradient(135deg, var(--teal-lt) 0%, var(--teal) 100%);
-            border: 1px solid rgba(255, 255, 255, 0.3);
+            background: linear-gradient(135deg, var(--teal) 0%, #196265 100%);
+            border: 1px solid rgba(33, 125, 128, 0.4);
             color: white;
-            box-shadow: 0 2px 8px rgba(13, 148, 136, 0.35);
+            box-shadow: 0 3px 10px rgba(33, 125, 128, 0.28);
         }
 
-        .btn-nav.btn-run:hover {
-            filter: brightness(1.08);
-            border-color: white;
+        @media (hover: hover) and (pointer: fine) {
+            .btn-nav.btn-run:hover {
+                background: linear-gradient(135deg, #278E91 0%, var(--teal) 100%);
+                color: white;
+                transform: translateY(-1px);
+                box-shadow: 0 6px 16px rgba(33, 125, 128, 0.35);
+            }
         }
 
         .user-chip {
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            color: rgba(255, 255, 255, 0.9);
+            background: var(--cream-soft);
+            border: 1px solid var(--border);
+            color: var(--navy);
             border-radius: 20px;
             padding: 5px 12px;
             font-size: 12px;
-            font-weight: 500;
+            font-weight: 700;
         }
 
         .btn-logout {
             background: transparent;
-            border: 1px solid rgba(255, 255, 255, 0.28);
-            color: rgba(255, 255, 255, 0.78);
+            border: 1px solid rgba(30, 24, 81, 0.16);
+            color: var(--text-muted);
         }
 
-        .btn-logout:hover {
-            background: rgba(225, 29, 72, 0.45);
-            border-color: rgba(255, 120, 140, 0.6);
-            color: white;
+        @media (hover: hover) and (pointer: fine) {
+            .btn-logout:hover {
+                background: var(--crimson);
+                border-color: var(--crimson);
+                color: white;
+            }
         }
 
-        /* ── Subheader ──────────────────────────────────── */
+        /* ── Subheader Cálido ───────────────────────────── */
         .subheader {
-            background: var(--navy-dk);
-            color: rgba(255, 255, 255, 0.78);
-            padding: 7px 1.5rem;
+            background: var(--cream-soft);
+            color: var(--text-muted);
+            padding: 8px 1.5rem;
             font-size: 12px;
             display: flex;
             align-items: center;
             gap: 14px;
             flex-wrap: wrap;
+            border-bottom: 1px solid var(--border);
         }
 
         .subheader .flag {
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            background: rgba(148, 145, 87, 0.25);
-            border: 1px solid rgba(148, 145, 87, 0.45);
-            border-radius: 6px;
+            background: rgba(255, 220, 27, 0.28);
+            border: 1px solid rgba(255, 220, 27, 0.7);
+            border-radius: 8px;
             padding: 2px 10px;
-            font-weight: 600;
-            color: #f3f2d0;
+            font-weight: 700;
+            color: var(--navy);
             font-size: 11px;
         }
 
@@ -313,23 +371,36 @@
 
         .stat-card {
             background: var(--card-bg);
-            border-radius: 14px;
+            border-radius: 16px;
             padding: 18px 18px;
-            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+            box-shadow: 0 2px 10px rgba(30, 24, 81, 0.04);
             border: 1px solid var(--border);
             border-top: 4px solid var(--border);
             display: flex;
             flex-direction: column;
             gap: 4px;
-            transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: transform 200ms var(--ease-spring), box-shadow 220ms var(--ease-out), border-color 180ms ease;
             cursor: pointer;
             position: relative;
             overflow: hidden;
+            will-change: transform;
         }
 
-        .stat-card:hover {
-            box-shadow: 0 8px 24px rgba(38, 24, 99, 0.12);
-            transform: translateY(-3px);
+        @media (hover: hover) and (pointer: fine) {
+            .stat-card:hover {
+                box-shadow: 0 12px 28px rgba(30, 24, 81, 0.11);
+                transform: translateY(-3px) scale(1.01);
+            }
+        }
+
+        .stat-card:active {
+            transform: scale(0.965);
+            transition-duration: 90ms;
+        }
+
+        .stat-card.kpi-active {
+            box-shadow: 0 0 0 2px var(--navy-lt), 0 10px 26px rgba(30, 24, 81, 0.14);
+            border-color: var(--navy-lt);
         }
 
         .stat-card.c-total { border-top-color: var(--navy-lt); }
@@ -381,58 +452,82 @@
             color: var(--text-muted);
         }
 
-        /* ── Navegación de Pestañas (Tabs) ──────────────── */
+        /* ── Navegación de Pestañas Apple Segmented Control ── */
         .section-tabs {
+            position: relative;
             display: flex;
             gap: 6px;
             margin-bottom: 1.4rem;
-            background: var(--card-bg);
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(16px);
             padding: 6px;
-            border-radius: 12px;
-            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+            border-radius: 14px;
+            box-shadow: 0 4px 14px rgba(30, 24, 81, 0.05);
             border: 1px solid var(--border);
             flex-wrap: wrap;
         }
 
+        .tab-slider {
+            position: absolute;
+            top: 6px;
+            left: 6px;
+            height: 40px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-lt) 100%);
+            box-shadow: 0 4px 14px rgba(30, 24, 81, 0.24);
+            transition: transform 280ms var(--ease-spring), width 280ms var(--ease-spring), height 280ms var(--ease-spring);
+            z-index: 1;
+            pointer-events: none;
+            will-change: transform, width;
+        }
+
         .tab-btn {
+            position: relative;
+            z-index: 2;
             border: none;
             background: transparent;
             color: var(--text-muted);
             padding: 10px 18px;
             font-size: 13px;
-            font-weight: 600;
-            border-radius: 9px;
+            font-weight: 700;
+            border-radius: 10px;
             cursor: pointer;
-            font-family: inherit;
-            transition: all 0.2s ease;
+            font-family: 'Montserrat', system-ui, sans-serif;
+            transition: color 200ms ease, transform 140ms var(--ease-out);
             display: flex;
             align-items: center;
             gap: 8px;
         }
 
-        .tab-btn:hover {
-            background: var(--gray-bg);
-            color: var(--text-main);
+        @media (hover: hover) and (pointer: fine) {
+            .tab-btn:not(.active):hover {
+                color: var(--navy);
+                transform: translateY(-1px);
+            }
+        }
+
+        .tab-btn:active {
+            transform: scale(0.96);
+            transition-duration: 80ms;
         }
 
         .tab-btn.active {
-            background: var(--navy);
-            color: white;
-            box-shadow: 0 4px 12px rgba(38, 24, 99, 0.25);
+            color: #ffffff;
         }
 
         .tab-counter {
-            background: rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.22);
             color: inherit;
             border-radius: 999px;
             padding: 1px 8px;
             font-size: 11px;
-            font-weight: 700;
+            font-weight: 800;
+            transition: background-color 200ms ease, color 200ms ease;
         }
 
         .tab-btn:not(.active) .tab-counter {
-            background: #e2e8f0;
-            color: var(--text-main);
+            background: var(--cream-soft);
+            color: var(--navy);
         }
 
         .tab-content {
@@ -441,7 +536,15 @@
 
         .tab-content.active {
             display: block;
-            animation: fadeInUp 0.25s ease;
+            animation: fadeInUp 260ms var(--ease-spring);
+        }
+
+        .tab-content.active.slide-right {
+            animation: tabSlideRight 260ms var(--ease-spring);
+        }
+
+        .tab-content.active.slide-left {
+            animation: tabSlideLeft 260ms var(--ease-spring);
         }
 
         /* ── Panel de Búsqueda y Filtros ────────────────── */
@@ -520,17 +623,25 @@
 
         .filter-btn {
             border: 1.5px solid var(--border);
-            background: white;
+            background: #FFFDF8;
             color: var(--text-main);
             border-radius: 999px;
-            padding: 5px 14px;
+            padding: 6px 14px;
             font-size: 12px;
-            font-weight: 600;
+            font-weight: 700;
             cursor: pointer;
-            transition: all 0.16s ease;
+            transition: transform 160ms var(--ease-out), background-color 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
             display: inline-flex;
             align-items: center;
             gap: 6px;
+        }
+
+        .filter-btn:active, .btn-export:active, .btn-search:active,
+        .btn-investigate:active, .btn-quick-seg:active, .pipeline-pill:active,
+        .page-btn:active, .btn-analyze:active, .privacy-toggle-btn:active,
+        .form-select:active {
+            transform: scale(0.965);
+            transition-duration: 80ms;
         }
 
         .filter-btn:hover,
@@ -538,6 +649,7 @@
             background: var(--navy);
             border-color: var(--navy);
             color: white;
+            box-shadow: 0 3px 10px rgba(30, 24, 81, 0.18);
         }
 
         .filter-btn.f-alta:hover,
@@ -901,17 +1013,59 @@
         .investigation-panel {
             margin-top: 14px;
             padding: 16px;
-            background: #f8fafc;
-            border-radius: 10px;
+            background: #FFFDF8;
+            border-radius: 12px;
             border: 1px solid var(--border);
             border-left: 4px solid var(--navy-lt);
             font-size: 13px;
             display: none;
+            transform-origin: top center;
         }
 
         .investigation-panel.active {
             display: block;
-            animation: fadeInUp 0.22s ease;
+            animation: panelReveal 240ms var(--ease-spring) both;
+        }
+
+        /* ── Modales & Desplegables con Materialidad Apple ── */
+        .modal-backdrop.show {
+            backdrop-filter: blur(8px) saturate(140%);
+            -webkit-backdrop-filter: blur(8px) saturate(140%);
+            background-color: rgba(30, 24, 81, 0.36);
+        }
+
+        .modal.fade .modal-dialog {
+            transform: scale(0.94) translateY(12px);
+            transition: transform 280ms var(--ease-spring), opacity 220ms ease;
+        }
+
+        .modal.show .modal-dialog {
+            transform: scale(1) translateY(0);
+        }
+
+        .form-select.custom-input, #sessionSelect {
+            background-color: #FFFDF8;
+            transition: transform 140ms var(--ease-out), border-color 180ms ease, box-shadow 180ms ease;
+            cursor: pointer;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .tab-slider, .stat-card, .tab-content.active, .investigation-panel.active, .modal.fade .modal-dialog {
+                transition: opacity 180ms ease !important;
+                animation: none !important;
+                transform: none !important;
+            }
+            .btn-nav, .filter-btn, .pipeline-pill, .btn-investigate, .btn-quick-seg, .btn-export, .btn-analyze {
+                transition: opacity 150ms ease !important;
+                transform: none !important;
+            }
+        }
+
+        @media (prefers-reduced-transparency: reduce) {
+            .topbar, .section-tabs, .modal-backdrop.show {
+                backdrop-filter: none !important;
+                background: #ffffff !important;
+            }
         }
 
         .inv-grid {
@@ -1369,26 +1523,26 @@
     <nav class="topbar">
         <a class="topbar-brand" href="#">
             <div class="brand-icon">
-                <img src="{{ url_for('static', filename='img/logo_sistema.png') }}" alt="Futuro Con Derechos">
+                <img src="{{ url_for('static', filename='img/logo_futuro_con_derechos.png') }}" alt="Futuro Con Derechos">
             </div>
             <div class="brand-divider"></div>
             <div class="brand-text">
                 <span class="brand-title">
-                    Futuro Con Derechos
-                    <span class="brand-pill d-none d-sm-inline-block">Observatorio NNA</span>
+                    Futuro con derechos
                 </span>
                 <span class="brand-sub">Sistema Inteligente de Identificación y Seguimiento de NNA en Orfandad por Feminicidio</span>
             </div>
         </a>
         <div class="topbar-nav">
             <div class="btn-group me-1">
-                <button class="btn-nav btn-run" onclick="runAnalysis()" id="btnUpdateData">
+                <button class="btn-nav btn-run" onclick="runAnalysis()" id="btnUpdateData"
+                    style="border-top-right-radius: 0; border-bottom-right-radius: 0;">
                     <i class="fas fa-radar"></i>
                     <i class="fas fa-sync-alt"></i>
                     <span class="d-none d-md-inline">Ejecutar Monitoreo</span>
                 </button>
-                <button class="btn-nav"
-                    style="border-left: 1px solid rgba(255,255,255,0.25); border-top-left-radius: 0; border-bottom-left-radius: 0; padding: 7px 10px;"
+                <button class="btn-nav btn-run"
+                    style="border-left: 1px solid rgba(255,255,255,0.28); border-top-left-radius: 0; border-bottom-left-radius: 0; padding: 7.5px 10px;"
                     data-bs-toggle="modal" data-bs-target="#settingsModal" title="Configurar fechas y fuentes">
                     <i class="fas fa-sliders-h"></i>
                 </button>
@@ -1412,13 +1566,6 @@
             </a>
         </div>
     </nav>
-
-    <!-- Subheader institucional -->
-    <div class="subheader">
-        <span class="flag"><i class="fas fa-shield-heart"></i> Futuro Con Derechos A.C.</span>
-        <span class="d-none d-md-inline">Detección con Verificación de 5 Candados Anti-Falsos Positivos y Expedientes Consolidados</span>
-        <span class="ms-auto" style="font-size:11.5px;">Último corte: <strong id="headerUpdate" class="text-white">—</strong></span>
-    </div>
 
     <!-- Contenido Principal -->
     <div class="main-content">
@@ -1501,8 +1648,9 @@
         </div>
 
         <!-- Barra de Pestañas Operativas -->
-        <div class="section-tabs">
-            <button class="tab-btn active" data-tab="noticias" onclick="switchTab('noticias', this)">
+        <div class="section-tabs" id="sectionTabs">
+            <span class="tab-slider" id="tabSlider" aria-hidden="true"></span>
+            <button class="tab-btn active" data-tab="noticias" data-tab-idx="0" onclick="switchTab('noticias', this)">
                 <i class="fas fa-bell"></i> Monitoreo de Alertas
             </button>
             <button class="tab-btn" data-tab="seguimiento" onclick="switchTab('seguimiento', this)">
@@ -1613,7 +1761,11 @@
                             expediente, fusionando edades, ubicación, resguardo DIF/familiar y bitácora de actuación institucional.
                         </p>
                     </div>
-                    <div class="d-flex gap-2 flex-wrap">
+                    <div class="d-flex align-items-center gap-3 flex-wrap">
+                        <img src="{{ url_for('static', filename='img/personaje_amarillo_abrazo.png') }}"
+                             alt="Acompañamiento Futuro Con Derechos"
+                             class="d-none d-md-block"
+                             style="height: 78px; width: auto; object-fit: contain; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.22));">
                         <a href="/api/seguimiento/export/csv" class="btn btn-light fw-bold shadow-sm"
                             style="border-radius:10px; font-size:12.5px; color:var(--navy); padding:10px 16px;">
                             <i class="fas fa-file-excel me-1 text-success"></i> Descargar Sábana de Expedientes (CSV)
@@ -1660,17 +1812,25 @@
         <div id="tab-identificar" class="tab-content">
             <div class="identify-hero">
                 <div style="position:relative;z-index:1;">
-                    <div class="d-flex align-items-center gap-2 mb-2">
-                        <span class="badge bg-warning text-dark fw-bold px-3 py-1" style="border-radius:999px; font-size:11px;">
-                            <i class="fas fa-bolt me-1"></i> Scrapling + 5 Candados IA
-                        </span>
+                    <div class="d-flex justify-content-between align-items-start gap-3">
+                        <div>
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <span class="badge bg-warning text-dark fw-bold px-3 py-1" style="border-radius:999px; font-size:11px;">
+                                    <i class="fas fa-bolt me-1"></i> Scrapling + 5 Candados IA
+                                </span>
+                            </div>
+                            <h2>Analizar Caso desde Enlace Periodístico</h2>
+                            <p>
+                                Pega el enlace de cualquier nota periodística recibida por el equipo de la fundación.
+                                El sistema extraerá el cuerpo completo del artículo, verificará los 5 candados anti-falsos positivos,
+                                extraerá la cita textual de evidencia y lo vinculará a un expediente.
+                            </p>
+                        </div>
+                        <img src="{{ url_for('static', filename='img/personaje_amarillo_saludo.png') }}"
+                             alt="Centinela Futuro Con Derechos"
+                             class="d-none d-md-block flex-shrink-0"
+                             style="height: 92px; width: auto; object-fit: contain; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.25));">
                     </div>
-                    <h2>Analizar Caso desde Enlace Periodístico</h2>
-                    <p>
-                        Pega el enlace de cualquier nota periodística recibida por el equipo de la fundación.
-                        El sistema extraerá el cuerpo completo del artículo, verificará los 5 candados anti-falsos positivos,
-                        extraerá la cita textual de evidencia y lo vinculará a un expediente.
-                    </p>
                     <div class="identify-url-bar">
                         <input type="url" id="identifyUrlInput"
                             placeholder="https://www.eluniversal.com.mx/estados/..."
@@ -1700,7 +1860,7 @@
 
         <!-- ╔═══ TAB 4: Estadísticas e Incidencia ═══╗ -->
         <div id="tab-graficos" class="tab-content">
-            <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+            <div class="search-panel d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
                 <div>
                     <h5 class="fw-bold mb-0 text-navy"><i class="fas fa-chart-column me-2"></i>Panorama Estadístico y Geográfico</h5>
                     <small class="text-muted">Incidencia mensual y entidades federativas con mayor detección de casos</small>
@@ -1742,7 +1902,9 @@
                 <div class="news-panel-body">
                     <div id="savedContainer">
                         <div class="empty-state">
-                            <i class="fas fa-bookmark"></i>
+                            <img src="{{ url_for('static', filename='img/personaje_amarillo_saludo.png') }}"
+                                 alt="Futuro Con Derechos"
+                                 style="height: 76px; width: auto; object-fit: contain; margin-bottom: 10px;">
                             <p>No tienes marcadores rápidos guardados en este navegador.</p>
                             <small>Usa el ícono <i class="far fa-bookmark"></i> en cualquier noticia o envíala directamente a <strong>Expedientes y Seguimiento</strong>.</small>
                         </div>
@@ -1753,9 +1915,12 @@
 
     </div><!-- /main-content -->
 
-    <footer class="site-footer">
-        <div class="d-flex justify-content-center align-items-center gap-2 mb-1">
-            <img src="{{ url_for('static', filename='img/logo_sistema.png') }}" alt="Logo" style="width:24px;height:24px;border-radius:50%;">
+    <footer class="site-footer" style="background: #FFFDF8;">
+        <div class="d-flex justify-content-center align-items-center gap-3 flex-wrap mb-2">
+            <img src="{{ url_for('static', filename='img/logo_futuro_con_derechos.png') }}" alt="Futuro Con Derechos" style="height:36px; width:auto; object-fit:contain;">
+            <img src="{{ url_for('static', filename='img/personajes_grupo.png') }}" alt="Personajes Futuro Con Derechos" style="height:46px; width:auto; object-fit:contain;">
+        </div>
+        <div class="mb-1">
             <strong>Futuro Con Derechos · Plataforma Inteligente de Identificación y Seguimiento de NNA</strong>
         </div>
         <div>Monitoreo automatizado de víctimas indirectas de feminicidio en México · ESCOM — Instituto Politécnico Nacional</div>
@@ -1847,18 +2012,60 @@
         }
 
         // ══════════════════════════════════════════════════════════
-        //  Navegación de Pestañas
+        //  Navegación de Pestañas con Segmented Control Deslizante
         // ══════════════════════════════════════════════════════════
+        let _activeTabIndex = 0;
+
+        function positionTabSlider(btn) {
+            const slider = document.getElementById('tabSlider');
+            const bar = document.getElementById('sectionTabs');
+            if (!slider || !bar || !btn) return;
+            const x = btn.offsetLeft - 6;
+            const y = btn.offsetTop - 6;
+            slider.style.width = btn.offsetWidth + 'px';
+            slider.style.height = btn.offsetHeight + 'px';
+            slider.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+        }
+
         function switchTab(tab, el) {
-            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            const btns = Array.from(document.querySelectorAll('.tab-btn'));
+            const newIdx = el ? btns.indexOf(el) : _activeTabIndex;
+            const dirClass = newIdx > _activeTabIndex ? 'slide-right' : (newIdx < _activeTabIndex ? 'slide-left' : '');
+            _activeTabIndex = newIdx >= 0 ? newIdx : _activeTabIndex;
+
+            btns.forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => {
+                c.classList.remove('active', 'slide-right', 'slide-left');
+            });
+
             const target = document.getElementById('tab-' + tab);
-            if (target) target.classList.add('active');
-            if (el) el.classList.add('active');
+            if (target) {
+                target.classList.add('active');
+                if (dirClass) target.classList.add(dirClass);
+            }
+            if (el) {
+                el.classList.add('active');
+                positionTabSlider(el);
+            }
             if (tab === 'graficos') loadCharts();
             if (tab === 'guardadas') renderSaved();
             if (tab === 'seguimiento') loadSeguimientoCasos();
         }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const activeBtn = document.querySelector('.tab-btn.active');
+            if (activeBtn) positionTabSlider(activeBtn);
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(() => {
+                    const current = document.querySelector('.tab-btn.active');
+                    if (current) positionTabSlider(current);
+                });
+            }
+        });
+        window.addEventListener('resize', () => {
+            const activeBtn = document.querySelector('.tab-btn.active');
+            if (activeBtn) positionTabSlider(activeBtn);
+        });
 
         // ══════════════════════════════════════════════════════════
         //  Estadísticas y Sesiones
@@ -1879,7 +2086,8 @@
 
                 const expCount = s.total_expedientes || s.clusters || s.topics || 0;
                 document.getElementById('clusters').textContent = fmt(expCount);
-                document.getElementById('headerUpdate').textContent = s.ultima_actualizacion || '—';
+                const hUpd = document.getElementById('headerUpdate');
+                if (hUpd) hUpd.textContent = s.ultima_actualizacion || '—';
 
                 const segBadge = document.getElementById('segCountBadge');
                 if (segBadge && s.total_expedientes !== undefined) {
@@ -1930,11 +2138,18 @@
         //  Filtros y Carga de Alertas (Noticias)
         // ══════════════════════════════════════════════════════════
         function updateFilterButtonsUI() {
+            const kpiMap = { 'todas': 'c-total', 'alta': 'c-alta', 'media': 'c-media', 'nna': 'c-nna' };
+            document.querySelectorAll('.stat-card').forEach(c => c.classList.remove('kpi-active'));
             ['todas', 'alta', 'media', 'nna'].forEach(f => {
                 const btn = document.getElementById('fb-' + f);
                 if (btn) {
-                    if (!state.search && state.filter === f) btn.classList.add('active');
-                    else btn.classList.remove('active');
+                    if (!state.search && state.filter === f) {
+                        btn.classList.add('active');
+                        const kpi = document.querySelector('.stat-card.' + kpiMap[f]);
+                        if (kpi) kpi.classList.add('kpi-active');
+                    } else {
+                        btn.classList.remove('active');
+                    }
                 }
             });
         }
